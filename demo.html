@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Demo | FinWiseAI</title>
+    <meta name="description" content="Experience FinWiseAI's capabilities through interactive demos: NLP Parser, Dashboard, AI Chat, and Trip Mode demonstrations.">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-brain"></i>
+                <span>FinWiseAI</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="problems.html" class="nav-link">Problems</a></li>
+                <li><a href="solution.html" class="nav-link">Solution</a></li>
+                <li><a href="features.html" class="nav-link">Features</a></li>
+                <li><a href="technology.html" class="nav-link">Technology</a></li>
+                <li><a href="demo.html" class="nav-link active">Demo</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="page-header-content">
+                <h1>Interactive Demo</h1>
+                <p>Experience FinWiseAI's capabilities through our interactive demonstrations</p>
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span>Demo</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Overview -->
+    <section class="demo-overview">
+        <div class="container">
+            <div class="demo-intro">
+                <h2>Try FinWiseAI Features</h2>
+                <p>Explore our four core capabilities through interactive demonstrations. Each demo showcases real AI functionality and user interfaces.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section class="demo">
+        <div class="container">
+            <div class="demo-tabs">
+                <button class="demo-tab active" data-tab="nlp">NLP Parser</button>
+                <button class="demo-tab" data-tab="dashboard">Dashboard</button>
+                <button class="demo-tab" data-tab="chat">AI Chat</button>
+                <button class="demo-tab" data-tab="trip">Trip Mode</button>
+            </div>
+
+            <div class="demo-content">
+                <!-- NLP Demo -->
+                <div id="nlp-demo" class="demo-panel active">
+                    <div class="demo-panel-header">
+                        <h3><i class="fas fa-comments"></i> Natural Language Processing Demo</h3>
+                        <p>Experience how FinWiseAI understands and processes your financial queries using advanced NLP techniques.</p>
+                    </div>
+                    <div class="demo-container">
+                        <div class="demo-input">
+                            <h4>Try the Intent Parser</h4>
+                            <div class="input-group">
+                                <textarea id="user-input" placeholder="Enter your financial query here... (e.g., 'I want to invest ₹5,00,000 in stocks')" rows="4"></textarea>
+                                <button id="parse-btn" class="btn btn-primary">
+                                    <i class="fas fa-magic"></i> Parse Intent
+                                </button>
+                            </div>
+                            <div class="input-modes">
+                                <button class="mode-btn active" data-mode="text">
+                                    <i class="fas fa-keyboard"></i> Text
+                                </button>
+                                <button class="mode-btn" data-mode="voice">
+                                    <i class="fas fa-microphone"></i> Voice
+                                </button>
+                                <button class="mode-btn" data-mode="gesture">
+                                    <i class="fas fa-hand-paper"></i> Gesture
+                                </button>
+                            </div>
+                            <div class="demo-examples">
+                                <h5>Try these examples:</h5>
+                                <div class="example-buttons">
+                                    <button class="example-btn" data-example="I want to invest ₹5,00,000 in stocks">Investment Query</button>
+                                    <button class="example-btn" data-example="Analyze my spending for this month">Expense Analysis</button>
+                                    <button class="example-btn" data-example="What's my portfolio performance today?">Portfolio Query</button>
+                                    <button class="example-btn" data-example="Set a budget of ₹1,50,000 for next month">Budget Setting</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="demo-output">
+                            <h4>Parsed Results</h4>
+                            <div id="parsed-results" class="results-container">
+                                <div class="result-item">
+                                    <label>Intent:</label>
+                                    <span id="intent-result">-</span>
+                                </div>
+                                <div class="result-item">
+                                    <label>Entities:</label>
+                                    <div id="entities-result">-</div>
+                                </div>
+                                <div class="result-item">
+                                    <label>Confidence:</label>
+                                    <span id="confidence-result">-</span>
+                                </div>
+                                <div class="result-item">
+                                    <label>Context:</label>
+                                    <span id="context-result">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Demo -->
+                <div id="dashboard-demo" class="demo-panel">
+                    <div class="demo-panel-header">
+                        <h3><i class="fas fa-chart-pie"></i> Financial Dashboard Demo</h3>
+                        <p>Explore our real-time financial dashboard with live portfolio tracking, expense analysis, and AI recommendations.</p>
+                    </div>
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card portfolio">
+                            <div class="card-header">
+                                <i class="fas fa-chart-pie"></i>
+                                <h3>Portfolio Overview</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="metric">
+                                    <span class="metric-value">₹94,07,250</span>
+                                    <span class="metric-label">Total Value</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value">+12.5%</span>
+                                    <span class="metric-label">YTD Return</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value">+2.3%</span>
+                                    <span class="metric-label">This Month</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card expenses">
+                            <div class="card-header">
+                                <i class="fas fa-dollar-sign"></i>
+                                <h3>Expense Analysis</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="expense-item">
+                                    <span>Food & Dining</span>
+                                    <span>₹33,750</span>
+                                </div>
+                                <div class="expense-item">
+                                    <span>Transportation</span>
+                                    <span>₹24,000</span>
+                                </div>
+                                <div class="expense-item">
+                                    <span>Entertainment</span>
+                                    <span>₹13,500</span>
+                                </div>
+                                <div class="expense-item">
+                                    <span>Utilities</span>
+                                    <span>₹9,000</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card recommendations">
+                            <div class="card-header">
+                                <i class="fas fa-thumbs-up"></i>
+                                <h3>AI Recommendations</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="recommendation-item">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <span>Consider diversifying your portfolio with international stocks</span>
+                                </div>
+                                <div class="recommendation-item">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <span>High spending detected in dining category</span>
+                                </div>
+                                <div class="recommendation-item">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>Market opportunity: Tech stocks showing strong momentum</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card alerts">
+                            <div class="card-header">
+                                <i class="fas fa-bell"></i>
+                                <h3>Smart Alerts</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="alert-item warning">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <span>Market volatility detected</span>
+                                </div>
+                                <div class="alert-item info">
+                                    <i class="fas fa-info-circle"></i>
+                                    <span>Tax deadline approaching</span>
+                                </div>
+                                <div class="alert-item success">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Budget goal achieved this month</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Demo -->
+                <div id="chat-demo" class="demo-panel">
+                    <div class="demo-panel-header">
+                        <h3><i class="fas fa-robot"></i> AI Financial Assistant Demo</h3>
+                        <p>Chat with our AI financial advisor to get personalized advice and insights on your financial situation.</p>
+                    </div>
+                    <div class="chat-container">
+                        <div class="chat-header">
+                            <div class="chat-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="chat-info">
+                                <h3>FinWise AI Assistant</h3>
+                                <span class="status">Online</span>
+                            </div>
+                            <div class="chat-controls">
+                                <label class="realtime-toggle-label">
+                                    <input type="checkbox" id="realtime-toggle">
+                                    <span>Realtime Chat</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="message bot-message">
+                                <div class="message-avatar">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <div class="message-content">
+                                    <p>Hello! I'm your AI financial advisor. How can I help you with your financial planning today?</p>
+                                    <span class="message-time">Just now</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-input">
+                            <div class="input-group">
+                                <input type="text" id="chat-input-field" placeholder="Ask me anything about your finances...">
+                                <button id="audio-record-btn" class="btn btn-secondary" title="Record Audio">
+                                    <i class="fas fa-microphone"></i>
+                                </button>
+                                <label for="image-upload-btn" class="btn btn-secondary" title="Upload Image">
+                                    <i class="fas fa-image"></i>
+                                    <input type="file" id="image-upload-btn" accept="image/*" style="display: none;">
+                                </label>
+                                <button id="send-btn" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                            <div class="quick-actions">
+                                <button class="quick-btn" data-query="Show my portfolio">Portfolio</button>
+                                <button class="quick-btn" data-query="Analyze my expenses">Expenses</button>
+                                <button class="quick-btn" data-query="Investment advice">Invest</button>
+                                <button class="quick-btn" data-query="Risk assessment">Risk</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trip Mode Demo -->
+                <div id="trip-demo" class="demo-panel">
+                    <div class="demo-panel-header">
+                        <h3><i class="fas fa-plane"></i> Trip Mode Demo</h3>
+                        <p>Experience our specialized travel expense tracking with group splitting and real-time budget management.</p>
+                    </div>
+                    <div class="trip-container">
+                        <div class="trip-header">
+                            <div class="trip-status">
+                                <i class="fas fa-plane"></i>
+                                <span>Trip Mode Active</span>
+                            </div>
+                            <div class="trip-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>New York, NY</span>
+                            </div>
+                            <div class="trip-duration">
+                                <i class="fas fa-calendar"></i>
+                                <span>3 days remaining</span>
+                            </div>
+                        </div>
+                        <div class="trip-grid">
+                            <div class="trip-card budget">
+                                <h3>Travel Budget</h3>
+                                <div class="budget-item">
+                                    <span>Accommodation</span>
+                                    <span>₹90,000</span>
+                                </div>
+                                <div class="budget-item">
+                                    <span>Food & Dining</span>
+                                    <span>₹60,000</span>
+                                </div>
+                                <div class="budget-item">
+                                    <span>Transportation</span>
+                                    <span>₹30,000</span>
+                                </div>
+                                <div class="budget-item">
+                                    <span>Activities</span>
+                                    <span>₹22,500</span>
+                                </div>
+                                <div class="budget-item total">
+                                    <span>Total Budget</span>
+                                    <span>₹2,02,500</span>
+                                </div>
+                            </div>
+
+                            <div class="trip-card expenses">
+                                <h3>Real-time Expenses</h3>
+                                <div class="expense-tracker">
+                                    <div class="expense-bar">
+                                        <div class="expense-progress" style="width: 65%"></div>
+                                    </div>
+                                    <span class="expense-text">₹1,31,625 / ₹2,02,500 spent</span>
+                                </div>
+                                <div class="recent-expenses">
+                                    <div class="expense-entry">
+                                        <i class="fas fa-utensils"></i>
+                                        <span>Restaurant - ₹3,375</span>
+                                        <span class="time">2 hours ago</span>
+                                    </div>
+                                    <div class="expense-entry">
+                                        <i class="fas fa-taxi"></i>
+                                        <span>Taxi - ₹2,100</span>
+                                        <span class="time">4 hours ago</span>
+                                    </div>
+                                    <div class="expense-entry">
+                                        <i class="fas fa-ticket-alt"></i>
+                                        <span>Museum - ₹1,875</span>
+                                        <span class="time">6 hours ago</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="trip-card recommendations">
+                                <h3>Travel Recommendations</h3>
+                                <div class="trip-recommendation">
+                                    <i class="fas fa-map"></i>
+                                    <div>
+                                        <strong>Nearby ATM</strong>
+                                        <p>Chase Bank - 0.3 miles away</p>
+                                    </div>
+                                </div>
+                                <div class="trip-recommendation">
+                                    <i class="fas fa-coins"></i>
+                                    <div>
+                                        <strong>Currency Exchange</strong>
+                                        <p>Best rate at Times Square Exchange</p>
+                                    </div>
+                                </div>
+                                <div class="trip-recommendation">
+                                    <i class="fas fa-utensils"></i>
+                                    <div>
+                                        <strong>Budget-Friendly Dining</strong>
+                                        <p>Local food trucks offer great value</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="trip-card alerts">
+                                <h3>Travel Alerts</h3>
+                                <div class="trip-alert warning">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <span>Budget 65% used - consider reducing dining expenses</span>
+                                </div>
+                                <div class="trip-alert info">
+                                    <i class="fas fa-info-circle"></i>
+                                    <span>Weather alert: Rain expected tomorrow</span>
+                                </div>
+                                <div class="trip-alert success">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Great job staying within budget!</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Instructions -->
+    <section class="demo-instructions">
+        <div class="container">
+            <h2 class="section-title">How to Use the Demos</h2>
+            <div class="instructions-grid">
+                <div class="instruction-card">
+                    <div class="instruction-number">1</div>
+                    <div class="instruction-content">
+                        <h3>Select a Demo Tab</h3>
+                        <p>Choose from NLP Parser, Dashboard, AI Chat, or Trip Mode to explore different features.</p>
+                    </div>
+                </div>
+                <div class="instruction-card">
+                    <div class="instruction-number">2</div>
+                    <div class="instruction-content">
+                        <h3>Interact with Features</h3>
+                        <p>Try the interactive elements like typing queries, clicking buttons, or exploring the interface.</p>
+                    </div>
+                </div>
+                <div class="instruction-card">
+                    <div class="instruction-number">3</div>
+                    <div class="instruction-content">
+                        <h3>Observe AI Responses</h3>
+                        <p>Watch how the AI processes your input and provides intelligent responses and recommendations.</p>
+                    </div>
+                </div>
+                <div class="instruction-card">
+                    <div class="instruction-number">4</div>
+                    <div class="instruction-content">
+                        <h3>Explore All Features</h3>
+                        <p>Switch between different demos to experience the full range of FinWiseAI capabilities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Experience More?</h2>
+                <p>Explore our technology stack and learn more about how FinWiseAI works.</p>
+                <div class="cta-buttons">
+                    <a href="technology.html" class="btn btn-primary">
+                        <i class="fas fa-cogs"></i> View Technology
+                    </a>
+                    <a href="features.html" class="btn btn-secondary">
+                        <i class="fas fa-list"></i> All Features
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-brain"></i>
+                        <span>FinWiseAI</span>
+                    </div>
+                    <p>Personalized Investment, Risk Management & Smart Expense Tracking</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="technology.html">Technology</a></li>
+                        <li><a href="demo.html">Demo</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Solutions</h4>
+                    <ul>
+                        <li>Investment Advice</li>
+                        <li>Risk Management</li>
+                        <li>Expense Tracking</li>
+                        <li>Trip Mode</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="problems.html">Problems We Solve</a></li>
+                        <li><a href="solution.html">Our Solution</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li>Careers</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li>Documentation</li>
+                        <li>API Reference</li>
+                        <li>Community</li>
+                        <li>Contact Support</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2024 FinWiseAI. All rights reserved.</p>
+                    <div class="footer-links">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Security</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="frontend/api.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,44 @@
+# FinWiseAI Backend Requirements
+
+# Core Framework
+fastapi
+uvicorn[standard]
+python-dotenv
+
+# Database
+sqlalchemy
+alembic
+
+# Authentication & Security
+passlib[bcrypt]
+python-jose[cryptography]
+PyJWT
+
+# NLP & ML (using OpenAI GPT-4.1-mini instead of local models)
+# transformers  # Optional - not needed if using OpenAI
+# torch  # Optional - not needed if using OpenAI
+# sentencepiece  # Optional - not needed if using OpenAI
+# spacy  # Removed - using OpenAI GPT-4.1-mini instead
+
+# LLM & RAG
+openai
+langchain
+langchain-openai
+langchain-community
+chromadb
+
+# Market Data
+yfinance
+requests
+
+# Data Processing
+numpy
+pandas
+
+# WebSocket
+websockets
+
+# Utilities
+pydantic
+python-multipart
+

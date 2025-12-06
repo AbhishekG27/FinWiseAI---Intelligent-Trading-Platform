@@ -1,0 +1,2 @@
+# FinWiseAI Backend Application
+
